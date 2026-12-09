@@ -1,0 +1,12 @@
+# Build trees (CMake presets put them under out/).
+out/
+build/
+
+# Conan's provider writes this next to each CMakeLists.txt it configures; it
+# points at a machine-specific build tree.
+CMakeUserPresets.json
+
+# Editors and Python.
+.vs/
+.vscode/
+__pycache__/

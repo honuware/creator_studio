@@ -1,0 +1,5 @@
+* text=auto
+
+# Run inside Linux containers: a CRLF here breaks bash with "$'\r': command not found".
+*.sh text eol=lf
+Dockerfile text eol=lf

@@ -1,0 +1,29 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "x64-Debug",
+            "displayName": "Windows x64 Debug (Qt 6.12, Conan)",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/out/build/${presetName}",
+            "architecture": { "value": "x64", "strategy": "external" },
+            "toolset": { "value": "host=x64", "strategy": "external" },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_PROJECT_TOP_LEVEL_INCLUDES": "${sourceDir}/conan_provider.cmake",
+                "Qt6_ROOT": "C:/Qt/6.12.0/msvc2022_64"
+            },
+            "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+        }
+    ],
+    "buildPresets": [
+        { "name": "x64-Debug", "configurePreset": "x64-Debug" }
+    ],
+    "testPresets": [
+        {
+            "name": "x64-Debug",
+            "configurePreset": "x64-Debug",
+            "output": { "outputOnFailure": true }
+        }
+    ]
+}
